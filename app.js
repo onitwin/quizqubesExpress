@@ -18,7 +18,7 @@ app.use(rateLimit({ windowMs: 60_000, limit: 100 }));
 const cors = require("cors");
 app.use(
   cors({
-    origin: process.env.ADMIN_ORIGIN,
+    origin: (process.env.ADMIN_ORIGIN || "").split(",").map((o) => o.trim()),
     allowedHeaders: ["Content-Type", "x-api-key"],
   }),
 );
