@@ -9,7 +9,7 @@ const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 
 const app = express();
-const port = 3000; //will need updated?
+const port = process.env.port;
 
 app.set("trust proxy", 1);
 app.use(helmet());
