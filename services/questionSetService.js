@@ -25,7 +25,7 @@ const createQuestionSet = async (
 
 const getAllQuestionSets = async () => {
   const questionSets = await QuestionSet.findAll({
-    order: [["publicationDate", "ASC"]],
+    order: [["publicationDate", "DESC"]],
   });
   return questionSets;
 };
